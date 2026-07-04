@@ -22,7 +22,7 @@ function DashboardPage() {
       ]);
       const dealRows = deals.data ?? [];
       const total = dealRows.reduce((s: number, d) => s + Number(d.amount ?? 0), 0);
-      const won = dealRows.filter((d) => d.stage === "won").reduce((s, d) => s + Number(d.amount ?? 0), 0);
+      const won = dealRows.filter((d) => d.stage === "won").reduce((s: number, d) => s + Number(d.amount ?? 0), 0);
       return {
         leadsCount: leads.count ?? 0,
         dealsCount: dealRows.length,
