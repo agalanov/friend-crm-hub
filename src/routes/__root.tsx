@@ -85,6 +85,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Современная CRM: лиды, сделки, контакты, задачи. Канбан по воронке продаж." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "CRM — Управление продажами" },
+      { name: "twitter:description", content: "Современная CRM: лиды, сделки, контакты, задачи. Канбан по воронке продаж." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a55503db-7899-47fe-9aa2-4196b9fd4d58/id-preview-31858e65--f4d1fd5d-bd03-4192-ae95-9a37c887f0f1.lovable.app-1783175455051.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a55503db-7899-47fe-9aa2-4196b9fd4d58/id-preview-31858e65--f4d1fd5d-bd03-4192-ae95-9a37c887f0f1.lovable.app-1783175455051.png" },
     ],
     links: [
       {
