@@ -21,7 +21,7 @@ function DashboardPage() {
         supabase.from("tasks").select("id", { count: "exact", head: true }).eq("status", "open"),
       ]);
       const dealRows = deals.data ?? [];
-      const total = dealRows.reduce((s, d) => s + Number(d.amount ?? 0), 0);
+      const total = dealRows.reduce((s: number, d) => s + Number(d.amount ?? 0), 0);
       const won = dealRows.filter((d) => d.stage === "won").reduce((s, d) => s + Number(d.amount ?? 0), 0);
       return {
         leadsCount: leads.count ?? 0,
