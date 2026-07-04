@@ -33,7 +33,7 @@ function DashboardPage() {
         byStage: DEAL_STAGES.map((s) => ({
           ...s,
           count: dealRows.filter((d) => d.stage === s.value).length,
-          amount: dealRows.filter((d) => d.stage === s.value).reduce((sum, d) => sum + Number(d.amount ?? 0), 0),
+          amount: dealRows.filter((d) => d.stage === s.value).reduce((sum: number, d) => sum + Number(d.amount ?? 0), 0),
         })),
       };
     },
