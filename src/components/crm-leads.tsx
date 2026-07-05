@@ -21,10 +21,13 @@ type Lead = {
   phone: string | null;
   company_name: string | null;
   source: string | null;
+  source_id: string | null;
   status: LeadStatus;
   notes: string | null;
   created_at: string;
 };
+
+type SourceRef = { id: string; name: string };
 
 export function CrmLeads() {
   const qc = useQueryClient();
@@ -37,6 +40,14 @@ export function CrmLeads() {
       const { data, error } = await supabase.from("leads").select("*").order("created_at", { ascending: false });
       if (error) throw error;
       return data as Lead[];
+    },
+  });
+
+  const { data: sources = [] } = useQuery({
+    queryKey: ["lead_sources-lite"],
+    queryFn: async () => {
+      const { data } = await supabase.from("lead_sources").select("id, name").eq("is_active", true).order("sort_order").order("name");
+      return (data ?? []) as SourceRef[];
     },
   });
 
@@ -83,7 +94,7 @@ export function CrmLeads() {
       email: String(fd.get("email") ?? "") || null,
       phone: String(fd.get("phone") ?? "") || null,
       company_name: String(fd.get("company_name") ?? "") || null,
-      source: String(fd.get("source") ?? "") || null,
+      source_id: (String(fd.get("source_id") ?? "") === "none" ? null : String(fd.get("source_id") ?? "") || null),
       status: fd.get("status") as LeadStatus,
       notes: String(fd.get("notes") ?? "") || null,
     });
@@ -113,7 +124,16 @@ export function CrmLeads() {
                 <div><Label>Телефон</Label><Input name="phone" defaultValue={editing?.phone ?? ""} /></div>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div><Label>Источник</Label><Input name="source" defaultValue={editing?.source ?? ""} placeholder="Сайт, звонок, email…" /></div>
+                <div>
+                  <Label>Источник</Label>
+                  <Select name="source_id" defaultValue={editing?.source_id ?? "none"}>
+                    <SelectTrigger><SelectValue placeholder="—" /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="none">—</SelectItem>
+                      {sources.map((s) => <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
                 <div>
                   <Label>Статус</Label>
                   <Select name="status" defaultValue={editing?.status ?? "new"}>
@@ -148,12 +168,13 @@ export function CrmLeads() {
             {!isLoading && leads.length === 0 && <TableRow><TableCell colSpan={6} className="text-center text-muted-foreground py-8">Лидов пока нет</TableCell></TableRow>}
             {leads.map((l) => {
               const st = LEAD_STATUSES.find((s) => s.value === l.status);
+              const sourceName = l.source_id ? sources.find((s) => s.id === l.source_id)?.name : l.source;
               return (
                 <TableRow key={l.id}>
                   <TableCell className="font-medium">{l.title}</TableCell>
                   <TableCell>{l.contact_name ?? "—"}</TableCell>
                   <TableCell>{l.company_name ?? "—"}</TableCell>
-                  <TableCell className="text-muted-foreground">{l.source ?? "—"}</TableCell>
+                  <TableCell className="text-muted-foreground">{sourceName ?? "—"}</TableCell>
                   <TableCell><Badge variant={st?.variant ?? "default"}>{st?.label}</Badge></TableCell>
                   <TableCell className="text-right">
                     <Button size="icon" variant="ghost" onClick={() => { setEditing(l); setOpen(true); }}><Pencil className="h-4 w-4" /></Button>
