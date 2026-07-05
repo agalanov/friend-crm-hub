@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Plus, Pencil, Trash2, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
@@ -14,11 +15,14 @@ type Company = {
   id: string;
   name: string;
   industry: string | null;
+  industry_id: string | null;
   website: string | null;
   phone: string | null;
   address: string | null;
   notes: string | null;
 };
+
+type IndustryRef = { id: string; name: string };
 
 export function CrmCompanies() {
   const qc = useQueryClient();
@@ -31,6 +35,14 @@ export function CrmCompanies() {
       const { data, error } = await supabase.from("companies").select("*").order("name");
       if (error) throw error;
       return data as Company[];
+    },
+  });
+
+  const { data: industries = [] } = useQuery({
+    queryKey: ["industries-lite"],
+    queryFn: async () => {
+      const { data } = await supabase.from("industries").select("id, name").eq("is_active", true).order("sort_order").order("name");
+      return (data ?? []) as IndustryRef[];
     },
   });
 
@@ -74,7 +86,7 @@ export function CrmCompanies() {
     if (!name) return toast.error("Укажите название");
     upsertMut.mutate({
       name,
-      industry: String(fd.get("industry") ?? "") || null,
+      industry_id: (String(fd.get("industry_id") ?? "") === "none" ? null : String(fd.get("industry_id") ?? "") || null),
       website: String(fd.get("website") ?? "") || null,
       phone: String(fd.get("phone") ?? "") || null,
       address: String(fd.get("address") ?? "") || null,
@@ -96,7 +108,16 @@ export function CrmCompanies() {
             <form onSubmit={handleSubmit} className="space-y-3">
               <div><Label>Название</Label><Input name="name" defaultValue={editing?.name ?? ""} required /></div>
               <div className="grid grid-cols-2 gap-3">
-                <div><Label>Отрасль</Label><Input name="industry" defaultValue={editing?.industry ?? ""} /></div>
+                <div>
+                  <Label>Отрасль</Label>
+                  <Select name="industry_id" defaultValue={editing?.industry_id ?? "none"}>
+                    <SelectTrigger><SelectValue placeholder="—" /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="none">—</SelectItem>
+                      {industries.map((i) => <SelectItem key={i.id} value={i.id}>{i.name}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
                 <div><Label>Телефон</Label><Input name="phone" defaultValue={editing?.phone ?? ""} /></div>
               </div>
               <div><Label>Сайт</Label><Input name="website" defaultValue={editing?.website ?? ""} placeholder="https://" /></div>
@@ -117,18 +138,21 @@ export function CrmCompanies() {
           <TableBody>
             {isLoading && <TableRow><TableCell colSpan={5} className="text-center text-muted-foreground">Загрузка…</TableCell></TableRow>}
             {!isLoading && companies.length === 0 && <TableRow><TableCell colSpan={5} className="py-8 text-center text-muted-foreground">Компаний пока нет</TableCell></TableRow>}
-            {companies.map((c) => (
-              <TableRow key={c.id}>
-                <TableCell className="font-medium">{c.name}</TableCell>
-                <TableCell className="text-muted-foreground">{c.industry ?? "—"}</TableCell>
-                <TableCell>{c.website ? <a className="inline-flex items-center gap-1 text-primary hover:underline" target="_blank" rel="noreferrer" href={c.website}>{c.website}<ExternalLink className="h-3 w-3" /></a> : "—"}</TableCell>
-                <TableCell>{c.phone ?? "—"}</TableCell>
-                <TableCell className="text-right">
-                  <Button size="icon" variant="ghost" onClick={() => { setEditing(c); setOpen(true); }}><Pencil className="h-4 w-4" /></Button>
-                  <Button size="icon" variant="ghost" onClick={() => { if (confirm("Удалить компанию?")) deleteMut.mutate(c.id); }}><Trash2 className="h-4 w-4" /></Button>
-                </TableCell>
-              </TableRow>
-            ))}
+            {companies.map((c) => {
+              const industryName = c.industry_id ? industries.find((i) => i.id === c.industry_id)?.name : c.industry;
+              return (
+                <TableRow key={c.id}>
+                  <TableCell className="font-medium">{c.name}</TableCell>
+                  <TableCell className="text-muted-foreground">{industryName ?? "—"}</TableCell>
+                  <TableCell>{c.website ? <a className="inline-flex items-center gap-1 text-primary hover:underline" target="_blank" rel="noreferrer" href={c.website}>{c.website}<ExternalLink className="h-3 w-3" /></a> : "—"}</TableCell>
+                  <TableCell>{c.phone ?? "—"}</TableCell>
+                  <TableCell className="text-right">
+                    <Button size="icon" variant="ghost" onClick={() => { setEditing(c); setOpen(true); }}><Pencil className="h-4 w-4" /></Button>
+                    <Button size="icon" variant="ghost" onClick={() => { if (confirm("Удалить компанию?")) deleteMut.mutate(c.id); }}><Trash2 className="h-4 w-4" /></Button>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
           </TableBody>
         </Table>
       </div>
