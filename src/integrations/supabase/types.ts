@@ -14,12 +14,52 @@ export type Database = {
   }
   public: {
     Tables: {
+      activities: {
+        Row: {
+          action: string
+          actor_id: string | null
+          changes: Json | null
+          comment: string | null
+          created_at: string
+          entity_id: string
+          entity_title: string | null
+          entity_type: string
+          id: string
+          owner_id: string | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          changes?: Json | null
+          comment?: string | null
+          created_at?: string
+          entity_id: string
+          entity_title?: string | null
+          entity_type: string
+          id?: string
+          owner_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          changes?: Json | null
+          comment?: string | null
+          created_at?: string
+          entity_id?: string
+          entity_title?: string | null
+          entity_type?: string
+          id?: string
+          owner_id?: string | null
+        }
+        Relationships: []
+      }
       companies: {
         Row: {
           address: string | null
           created_at: string
           id: string
           industry: string | null
+          industry_id: string | null
           name: string
           notes: string | null
           owner_id: string
@@ -32,6 +72,7 @@ export type Database = {
           created_at?: string
           id?: string
           industry?: string | null
+          industry_id?: string | null
           name: string
           notes?: string | null
           owner_id: string
@@ -44,6 +85,7 @@ export type Database = {
           created_at?: string
           id?: string
           industry?: string | null
+          industry_id?: string | null
           name?: string
           notes?: string | null
           owner_id?: string
@@ -51,7 +93,75 @@ export type Database = {
           updated_at?: string
           website?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "companies_industry_id_fkey"
+            columns: ["industry_id"]
+            isOneToOne: false
+            referencedRelation: "industries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      company_tags: {
+        Row: {
+          company_id: string
+          tag_id: string
+        }
+        Insert: {
+          company_id: string
+          tag_id: string
+        }
+        Update: {
+          company_id?: string
+          tag_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_tags_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "company_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "tags"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contact_tags: {
+        Row: {
+          contact_id: string
+          tag_id: string
+        }
+        Insert: {
+          contact_id: string
+          tag_id: string
+        }
+        Update: {
+          contact_id?: string
+          tag_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_tags_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contact_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "tags"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       contacts: {
         Row: {
@@ -166,6 +276,60 @@ export type Database = {
           },
         ]
       }
+      industries: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          name: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      lead_sources: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          name: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           company_name: string | null
@@ -177,6 +341,7 @@ export type Database = {
           owner_id: string
           phone: string | null
           source: string | null
+          source_id: string | null
           status: Database["public"]["Enums"]["lead_status"]
           title: string
           updated_at: string
@@ -191,6 +356,7 @@ export type Database = {
           owner_id: string
           phone?: string | null
           source?: string | null
+          source_id?: string | null
           status?: Database["public"]["Enums"]["lead_status"]
           title: string
           updated_at?: string
@@ -205,11 +371,20 @@ export type Database = {
           owner_id?: string
           phone?: string | null
           source?: string | null
+          source_id?: string | null
           status?: Database["public"]["Enums"]["lead_status"]
           title?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "leads_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "lead_sources"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -234,6 +409,30 @@ export type Database = {
           email?: string | null
           full_name?: string | null
           id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      tags: {
+        Row: {
+          color: string
+          created_at: string
+          id: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          color?: string
+          created_at?: string
+          id?: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          id?: string
+          name?: string
           updated_at?: string
         }
         Relationships: []
