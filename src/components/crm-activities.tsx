@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
+import { useMemo, useState, useEffect, useRef } from "react";
+import { useInfiniteQuery, useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
-  Handshake, Target, Users, Building2, CheckSquare, Plus, Pencil, Trash2, ArrowRightLeft, MessageSquare,
+  Handshake, Target, Users, Building2, CheckSquare, Plus, Pencil, Trash2, ArrowRightLeft, MessageSquare, Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -27,6 +27,8 @@ type Activity = {
 };
 
 type Profile = { id: string; full_name: string | null; email: string | null; avatar_url: string | null };
+
+const PAGE_SIZE = 30;
 
 const ENTITY_META: Record<string, { label: string; icon: React.ComponentType<{ className?: string }>; color: string }> = {
   leads:     { label: "Лид",      icon: Target,     color: "text-blue-600" },
@@ -78,11 +80,25 @@ export function CrmActivities({ entityType, entityId, compact }: { entityType?: 
   const [filterAction, setFilterAction] = useState<string>("all");
   const [q, setQ] = useState("");
   const [comment, setComment] = useState("");
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
-  const { data: activities = [], isLoading } = useQuery({
+  const {
+    data,
+    isLoading,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useInfiniteQuery({
     queryKey: ["activities", entityType, entityId, filterEntity, filterAction],
-    queryFn: async () => {
-      let query = supabase.from("activities").select("*").order("created_at", { ascending: false }).limit(300);
+    initialPageParam: 0,
+    queryFn: async ({ pageParam }) => {
+      const from = (pageParam as number) * PAGE_SIZE;
+      const to = from + PAGE_SIZE - 1;
+      let query = supabase
+        .from("activities")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .range(from, to);
       if (entityId) query = query.eq("entity_id", entityId);
       if (entityType) query = query.eq("entity_type", entityType);
       else if (filterEntity !== "all") query = query.eq("entity_type", filterEntity);
@@ -91,7 +107,23 @@ export function CrmActivities({ entityType, entityId, compact }: { entityType?: 
       if (error) throw error;
       return data as Activity[];
     },
+    getNextPageParam: (lastPage, allPages) =>
+      lastPage.length < PAGE_SIZE ? undefined : allPages.length,
   });
+
+  const activities = useMemo(() => data?.pages.flat() ?? [], [data]);
+
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0]?.isIntersecting && hasNextPage && !isFetchingNextPage) {
+        fetchNextPage();
+      }
+    }, { rootMargin: "200px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage, activities.length]);
 
   const actorIds = useMemo(() => Array.from(new Set(activities.map((a) => a.actor_id).filter(Boolean))) as string[], [activities]);
   const { data: profiles = [] } = useQuery({
@@ -196,6 +228,19 @@ export function CrmActivities({ entityType, entityId, compact }: { entityType?: 
             </Card>
           );
         })}
+
+        <div ref={sentinelRef} />
+
+        {hasNextPage && (
+          <div className="flex justify-center py-2">
+            <Button variant="outline" size="sm" onClick={() => fetchNextPage()} disabled={isFetchingNextPage}>
+              {isFetchingNextPage ? (<><Loader2 className="h-4 w-4 mr-2 animate-spin" />Загрузка…</>) : "Показать ещё"}
+            </Button>
+          </div>
+        )}
+        {!hasNextPage && activities.length > 0 && (
+          <div className="text-center text-xs text-muted-foreground py-2">Больше событий нет</div>
+        )}
       </div>
     </div>
   );
