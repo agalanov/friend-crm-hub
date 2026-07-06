@@ -179,6 +179,7 @@ export function CrmTasks() {
                   {deal && <span className="text-muted-foreground">→ {deal.title}</span>}
                 </div>
               </div>
+              <ActivitySheet entityType="tasks" entityId={t.id} entityTitle={t.title} />
               <Button size="icon" variant="ghost" onClick={() => { if (confirm("Удалить задачу?")) deleteMut.mutate(t.id); }}><Trash2 className="h-4 w-4" /></Button>
             </div>
           );
