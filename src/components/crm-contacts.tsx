@@ -155,6 +155,7 @@ export function CrmContacts() {
                   <TableCell>{c.email ?? "—"}</TableCell>
                   <TableCell>{c.phone ?? "—"}</TableCell>
                   <TableCell className="text-right">
+                    <ActivitySheet entityType="contacts" entityId={c.id} entityTitle={[c.first_name, c.last_name].filter(Boolean).join(" ")} />
                     <Button size="icon" variant="ghost" onClick={() => { setEditing(c); setOpen(true); }}><Pencil className="h-4 w-4" /></Button>
                     <Button size="icon" variant="ghost" onClick={() => { if (confirm("Удалить контакт?")) deleteMut.mutate(c.id); }}><Trash2 className="h-4 w-4" /></Button>
                   </TableCell>
