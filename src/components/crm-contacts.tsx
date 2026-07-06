@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogT
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Plus, Pencil, Trash2 } from "lucide-react";
+import { ActivitySheet } from "@/components/activity-sheet";
 import { toast } from "sonner";
 
 type Contact = {
@@ -155,6 +156,7 @@ export function CrmContacts() {
                   <TableCell>{c.email ?? "—"}</TableCell>
                   <TableCell>{c.phone ?? "—"}</TableCell>
                   <TableCell className="text-right">
+                    <ActivitySheet entityType="contacts" entityId={c.id} entityTitle={[c.first_name, c.last_name].filter(Boolean).join(" ")} />
                     <Button size="icon" variant="ghost" onClick={() => { setEditing(c); setOpen(true); }}><Pencil className="h-4 w-4" /></Button>
                     <Button size="icon" variant="ghost" onClick={() => { if (confirm("Удалить контакт?")) deleteMut.mutate(c.id); }}><Trash2 className="h-4 w-4" /></Button>
                   </TableCell>

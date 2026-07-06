@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogT
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Plus, Pencil, Trash2, ExternalLink } from "lucide-react";
+import { ActivitySheet } from "@/components/activity-sheet";
 import { toast } from "sonner";
 
 type Company = {
@@ -147,6 +148,7 @@ export function CrmCompanies() {
                   <TableCell>{c.website ? <a className="inline-flex items-center gap-1 text-primary hover:underline" target="_blank" rel="noreferrer" href={c.website}>{c.website}<ExternalLink className="h-3 w-3" /></a> : "—"}</TableCell>
                   <TableCell>{c.phone ?? "—"}</TableCell>
                   <TableCell className="text-right">
+                    <ActivitySheet entityType="companies" entityId={c.id} entityTitle={c.name} />
                     <Button size="icon" variant="ghost" onClick={() => { setEditing(c); setOpen(true); }}><Pencil className="h-4 w-4" /></Button>
                     <Button size="icon" variant="ghost" onClick={() => { if (confirm("Удалить компанию?")) deleteMut.mutate(c.id); }}><Trash2 className="h-4 w-4" /></Button>
                   </TableCell>

@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Plus, Trash2, Pencil } from "lucide-react";
 import { LEAD_STATUSES, type LeadStatus } from "@/lib/crm-constants";
+import { ActivitySheet } from "@/components/activity-sheet";
 import { toast } from "sonner";
 
 type Lead = {
@@ -177,6 +178,7 @@ export function CrmLeads() {
                   <TableCell className="text-muted-foreground">{sourceName ?? "—"}</TableCell>
                   <TableCell><Badge variant={st?.variant ?? "default"}>{st?.label}</Badge></TableCell>
                   <TableCell className="text-right">
+                    <ActivitySheet entityType="leads" entityId={l.id} entityTitle={l.title} />
                     <Button size="icon" variant="ghost" onClick={() => { setEditing(l); setOpen(true); }}><Pencil className="h-4 w-4" /></Button>
                     <Button size="icon" variant="ghost" onClick={() => { if (confirm("Удалить лид?")) deleteMut.mutate(l.id); }}><Trash2 className="h-4 w-4" /></Button>
                   </TableCell>

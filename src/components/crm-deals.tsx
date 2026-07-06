@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogT
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, Pencil, Trash2, User, Building2 } from "lucide-react";
 import { DEAL_STAGES, formatMoney, type DealStage } from "@/lib/crm-constants";
+import { ActivitySheet } from "@/components/activity-sheet";
 import { toast } from "sonner";
 
 type Deal = {
@@ -218,6 +219,7 @@ export function CrmDeals() {
                       <div className="flex items-start justify-between gap-2">
                         <div className="text-sm font-medium leading-tight">{d.title}</div>
                         <div className="flex opacity-0 transition group-hover:opacity-100">
+                          <ActivitySheet entityType="deals" entityId={d.id} entityTitle={d.title} size="sm" />
                           <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => { setEditing(d); setOpen(true); }}><Pencil className="h-3 w-3" /></Button>
                           <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => { if (confirm("Удалить сделку?")) deleteMut.mutate(d.id); }}><Trash2 className="h-3 w-3" /></Button>
                         </div>
