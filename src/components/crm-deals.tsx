@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogT
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, Pencil, Trash2, User, Building2 } from "lucide-react";
 import { DEAL_STAGES, formatMoney, type DealStage } from "@/lib/crm-constants";
+import { ActivitySheet } from "@/components/activity-sheet";
 import { toast } from "sonner";
 
 type Deal = {
