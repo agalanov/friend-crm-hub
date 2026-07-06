@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Trash2, Phone, Users as UsersIcon, Mail, Calendar, ClipboardList } from "lucide-react";
 import { TASK_TYPES, TASK_STATUSES, type TaskStatus, type TaskType } from "@/lib/crm-constants";
+import { ActivitySheet } from "@/components/activity-sheet";
 import { toast } from "sonner";
 
 type Task = {
