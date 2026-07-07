@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Users, Building2, Handshake, Target, CheckSquare, Activity, BookOpen } from "lucide-react";
+import { LayoutDashboard, Users, Building2, Handshake, Target, CheckSquare, Activity, BookOpen, BarChart3 } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -20,6 +20,7 @@ const items = [
   { title: "Компании", url: "/companies", icon: Building2 },
   { title: "Задачи", url: "/tasks", icon: CheckSquare },
   { title: "История", url: "/activities", icon: Activity },
+  { title: "Отчёты", url: "/reports", icon: BarChart3 },
   { title: "Справочники", url: "/references", icon: BookOpen },
 ];
 
