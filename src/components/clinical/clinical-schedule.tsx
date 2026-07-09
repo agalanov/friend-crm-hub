@@ -226,7 +226,7 @@ export function ClinicalSchedule() {
             </div>
           ))}
           {HOURS.map((h) => (
-            <FragmentRow key={`row-${h}`}>
+            <Fragment key={`row-${h}`}>
               <div key={`t-${h}`} className="border-b border-r bg-muted/20 p-2 text-xs text-muted-foreground">{String(h).padStart(2, "0")}:00</div>
               {columns.map((e) => {
                 const items = (byExec.get(e.id) ?? []).filter((v) => new Date(v.starts_at).getHours() === h);
@@ -255,7 +255,7 @@ export function ClinicalSchedule() {
                   </div>
                 );
               })}
-            </FragmentRow>
+            </Fragment>
           ))}
         </div>
       </div>
