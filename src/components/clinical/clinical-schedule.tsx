@@ -132,8 +132,8 @@ export function ClinicalSchedule() {
       ends_at: endsAt.toISOString(),
       status: String(fd.get("status") ?? "scheduled") as Visit["status"],
       price: Number(fd.get("price") ?? 0),
-      notes: (String(fd.get("notes") ?? "") || null) as never,
-    });
+      notes: (String(fd.get("notes") ?? "") || null),
+    } as Partial<Visit> & { notes: string | null });
   };
 
   const columns = executors.length > 0 ? executors : [];
