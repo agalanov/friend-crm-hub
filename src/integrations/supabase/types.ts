@@ -53,6 +53,264 @@ export type Database = {
         }
         Relationships: []
       }
+      audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: string
+          new_values: Json | null
+          old_values: Json | null
+          record_id: string | null
+          table_name: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          new_values?: Json | null
+          old_values?: Json | null
+          record_id?: string | null
+          table_name: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          new_values?: Json | null
+          old_values?: Json | null
+          record_id?: string | null
+          table_name?: string
+        }
+        Relationships: []
+      }
+      cabinets: {
+        Row: {
+          color: string
+          created_at: string
+          id: string
+          is_active: boolean
+          name: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          color?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      client_communications: {
+        Row: {
+          body: string | null
+          channel: string
+          client_id: string
+          created_at: string
+          direction: string
+          id: string
+          occurred_at: string
+          owner_id: string
+          subject: string | null
+        }
+        Insert: {
+          body?: string | null
+          channel: string
+          client_id: string
+          created_at?: string
+          direction?: string
+          id?: string
+          occurred_at?: string
+          owner_id: string
+          subject?: string | null
+        }
+        Update: {
+          body?: string | null
+          channel?: string
+          client_id?: string
+          created_at?: string
+          direction?: string
+          id?: string
+          occurred_at?: string
+          owner_id?: string
+          subject?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_communications_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      client_documents: {
+        Row: {
+          client_id: string
+          created_at: string
+          doc_type: string | null
+          id: string
+          owner_id: string
+          title: string
+          updated_at: string
+          url: string | null
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          doc_type?: string | null
+          id?: string
+          owner_id: string
+          title: string
+          updated_at?: string
+          url?: string | null
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          doc_type?: string | null
+          id?: string
+          owner_id?: string
+          title?: string
+          updated_at?: string
+          url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_documents_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      client_payments: {
+        Row: {
+          amount: number
+          client_id: string
+          created_at: string
+          currency: string
+          id: string
+          method: string | null
+          notes: string | null
+          owner_id: string
+          paid_at: string
+          updated_at: string
+          visit_id: string | null
+        }
+        Insert: {
+          amount: number
+          client_id: string
+          created_at?: string
+          currency?: string
+          id?: string
+          method?: string | null
+          notes?: string | null
+          owner_id: string
+          paid_at?: string
+          updated_at?: string
+          visit_id?: string | null
+        }
+        Update: {
+          amount?: number
+          client_id?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          method?: string | null
+          notes?: string | null
+          owner_id?: string
+          paid_at?: string
+          updated_at?: string
+          visit_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_payments_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "client_payments_visit_id_fkey"
+            columns: ["visit_id"]
+            isOneToOne: false
+            referencedRelation: "visits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clients: {
+        Row: {
+          birth_date: string | null
+          created_at: string
+          email: string | null
+          first_name: string
+          gender: string | null
+          id: string
+          last_name: string | null
+          notes: string | null
+          owner_id: string
+          phone: string | null
+          source_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          birth_date?: string | null
+          created_at?: string
+          email?: string | null
+          first_name: string
+          gender?: string | null
+          id?: string
+          last_name?: string | null
+          notes?: string | null
+          owner_id: string
+          phone?: string | null
+          source_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          birth_date?: string | null
+          created_at?: string
+          email?: string | null
+          first_name?: string
+          gender?: string | null
+          id?: string
+          last_name?: string | null
+          notes?: string | null
+          owner_id?: string
+          phone?: string | null
+          source_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clients_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "lead_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       companies: {
         Row: {
           address: string | null
@@ -272,6 +530,50 @@ export type Database = {
             columns: ["contact_id"]
             isOneToOne: false
             referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      executors: {
+        Row: {
+          color: string
+          created_at: string
+          full_name: string
+          id: string
+          is_active: boolean
+          profile_id: string | null
+          sort_order: number
+          specialization: string | null
+          updated_at: string
+        }
+        Insert: {
+          color?: string
+          created_at?: string
+          full_name: string
+          id?: string
+          is_active?: boolean
+          profile_id?: string | null
+          sort_order?: number
+          specialization?: string | null
+          updated_at?: string
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          is_active?: boolean
+          profile_id?: string | null
+          sort_order?: number
+          specialization?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "executors_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -525,11 +827,88 @@ export type Database = {
         }
         Relationships: []
       }
+      visits: {
+        Row: {
+          cabinet_id: string | null
+          client_id: string
+          created_at: string
+          ends_at: string
+          executor_id: string | null
+          id: string
+          notes: string | null
+          owner_id: string
+          price: number
+          service_name: string | null
+          starts_at: string
+          status: Database["public"]["Enums"]["visit_status"]
+          updated_at: string
+        }
+        Insert: {
+          cabinet_id?: string | null
+          client_id: string
+          created_at?: string
+          ends_at: string
+          executor_id?: string | null
+          id?: string
+          notes?: string | null
+          owner_id: string
+          price?: number
+          service_name?: string | null
+          starts_at: string
+          status?: Database["public"]["Enums"]["visit_status"]
+          updated_at?: string
+        }
+        Update: {
+          cabinet_id?: string | null
+          client_id?: string
+          created_at?: string
+          ends_at?: string
+          executor_id?: string | null
+          id?: string
+          notes?: string | null
+          owner_id?: string
+          price?: number
+          service_name?: string | null
+          starts_at?: string
+          status?: Database["public"]["Enums"]["visit_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visits_cabinet_id_fkey"
+            columns: ["cabinet_id"]
+            isOneToOne: false
+            referencedRelation: "cabinets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visits_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visits_executor_id_fkey"
+            columns: ["executor_id"]
+            isOneToOne: false
+            referencedRelation: "executors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      has_any_role: {
+        Args: {
+          _roles: Database["public"]["Enums"]["app_role"][]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -559,6 +938,12 @@ export type Database = {
       lead_status: "new" | "qualification" | "rejected" | "converted"
       task_status: "open" | "done" | "cancelled"
       task_type: "call" | "meeting" | "email" | "task"
+      visit_status:
+        | "scheduled"
+        | "confirmed"
+        | "completed"
+        | "cancelled"
+        | "no_show"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -707,6 +1092,13 @@ export const Constants = {
       lead_status: ["new", "qualification", "rejected", "converted"],
       task_status: ["open", "done", "cancelled"],
       task_type: ["call", "meeting", "email", "task"],
+      visit_status: [
+        "scheduled",
+        "confirmed",
+        "completed",
+        "cancelled",
+        "no_show",
+      ],
     },
   },
 } as const
