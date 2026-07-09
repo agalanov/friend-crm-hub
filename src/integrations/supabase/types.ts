@@ -540,7 +540,14 @@ export type Database = {
       is_admin: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      app_role: "admin" | "manager"
+      app_role:
+        | "admin"
+        | "manager"
+        | "doctor"
+        | "owner"
+        | "marketer"
+        | "accountant"
+        | "sysadmin"
       deal_stage:
         | "new"
         | "qualification"
@@ -679,7 +686,15 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "manager"],
+      app_role: [
+        "admin",
+        "manager",
+        "doctor",
+        "owner",
+        "marketer",
+        "accountant",
+        "sysadmin",
+      ],
       deal_stage: [
         "new",
         "qualification",
