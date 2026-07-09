@@ -255,7 +255,7 @@ export function ClinicalSchedule() {
                   </div>
                 );
               })}
-            </>
+            </FragmentRow>
           ))}
         </div>
       </div>
