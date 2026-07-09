@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Users, Building2, Handshake, Target, CheckSquare, Activity, BookOpen, BarChart3 } from "lucide-react";
+import { LayoutDashboard, Users, Building2, Handshake, Target, CheckSquare, Activity, BookOpen, BarChart3, HeartPulse, CalendarDays, Stethoscope } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -12,7 +12,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-const items = [
+const salesItems = [
   { title: "Дашборд", url: "/dashboard", icon: LayoutDashboard },
   { title: "Лиды", url: "/leads", icon: Target },
   { title: "Сделки", url: "/deals", icon: Handshake },
@@ -22,6 +22,12 @@ const items = [
   { title: "История", url: "/activities", icon: Activity },
   { title: "Отчёты", url: "/reports", icon: BarChart3 },
   { title: "Справочники", url: "/references", icon: BookOpen },
+];
+
+const clinicalItems = [
+  { title: "Клиенты", url: "/clients", icon: HeartPulse },
+  { title: "Расписание", url: "/schedule", icon: CalendarDays },
+  { title: "Кабинеты и врачи", url: "/clinical-directory", icon: Stethoscope },
 ];
 
 export function AppSidebar() {
@@ -40,23 +46,25 @@ export function AppSidebar() {
         </div>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Меню</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {items.map((item) => (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton asChild isActive={isActive(item.url)} tooltip={item.title}>
-                    <Link to={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {[{ label: "Продажи", items: salesItems }, { label: "Клиника", items: clinicalItems }].map((group) => (
+          <SidebarGroup key={group.label}>
+            <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.items.map((item) => (
+                  <SidebarMenuItem key={item.url}>
+                    <SidebarMenuButton asChild isActive={isActive(item.url)} tooltip={item.title}>
+                      <Link to={item.url as "/dashboard"}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
     </Sidebar>
   );
