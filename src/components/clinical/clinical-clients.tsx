@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Plus, Pencil, Trash2, User, Phone, Mail, Search } from "lucide-react";
 import { toast } from "sonner";
+import { GenerateDocumentDialog } from "@/components/clinical/generate-document-dialog";
 
 type Client = {
   id: string; first_name: string; last_name: string | null;
@@ -258,6 +259,9 @@ function ClientCard({ client }: { client: Client }) {
         </TabsContent>
 
         <TabsContent value="docs" className="space-y-2">
+          <div className="flex justify-end">
+            <GenerateDocumentDialog client={client} />
+          </div>
           {docs.length === 0 && <p className="py-4 text-center text-sm text-muted-foreground">Документов нет</p>}
           {docs.map((d) => (
             <div key={d.id} className="rounded-md border p-3 text-sm">

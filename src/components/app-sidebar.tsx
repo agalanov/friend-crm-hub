@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Users, Building2, Handshake, Target, CheckSquare, Activity, BookOpen, BarChart3, HeartPulse, CalendarDays, Stethoscope } from "lucide-react";
+import { LayoutDashboard, Users, Building2, Handshake, Target, CheckSquare, Activity, BookOpen, BarChart3, HeartPulse, CalendarDays, Stethoscope, FileText } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -28,6 +28,7 @@ const clinicalItems = [
   { title: "Клиенты", url: "/clients", icon: HeartPulse },
   { title: "Расписание", url: "/schedule", icon: CalendarDays },
   { title: "Кабинеты и врачи", url: "/clinical-directory", icon: Stethoscope },
+  { title: "Шаблоны документов", url: "/document-templates", icon: FileText },
 ];
 
 export function AppSidebar() {
